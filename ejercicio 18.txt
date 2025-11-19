@@ -1,0 +1,141 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Curso_de_net_core
+{
+    class Program
+    {
+        // ============================================
+        // LECCIÓN 53: CLASE GENÉRICA LIST #1
+        // Métodos básicos: Add, Remove, Count
+        // ============================================
+        
+        static void MainList1()
+        {
+            // Crear una lista genérica de tipo object
+            List<object> lista = new List<object>();
+            
+            // Agregar elementos de diferentes tipos
+            lista.Add("Alex");
+            lista.Add(32);
+            lista.Add(true);
+            
+            // Remover un elemento específico
+            lista.Remove(32);
+            
+            // Mostrar el número de elementos
+            Console.WriteLine(lista.Count);
+            Console.ReadKey();
+        }
+
+        // ============================================
+        // LECCIÓN 54: CLASE GENÉRICA LIST #2
+        // Recorrido con for, ForEach y foreach
+        // ============================================
+        
+        static void MainList2()
+        {
+            List<object> lista = new List<object>();
+            lista.Add("Alex");
+            lista.Add(32);
+            lista.Add(true);
+            //lista.Remove(32);
+            
+            // MÉTODO 1: ForEach con expresión lambda
+            //lista.ForEach(item => {
+            //    Console.WriteLine(item);
+            //});
+
+            // MÉTODO 2: Bucle for tradicional
+            //for (int i = 0; i < lista.Count; i++)
+            //{
+            //    Console.WriteLine(lista[i]);
+            //}
+
+            // MÉTODO 3: Bucle for con variable auxiliar
+            int j = 0;
+            for (; j < lista.Count;)
+            {
+                if (j < lista.Count)
+                {
+                    Console.WriteLine(lista[j]);
+                    j++;
+                }
+                else
+                {
+                    break;
+                }
+            }
+            
+            Console.ReadKey();
+        }
+
+        // ============================================
+        // LECCIÓN 55: CLASE GENÉRICA LIST #3
+        // Métodos: Insert, IndexOf, foreach
+        // ============================================
+        
+        static void MainList3()
+        {
+            List<object> lista = new List<object>();
+            lista.Add("Alex");
+            lista.Add(32);
+            lista.Add(true);
+            //lista.Remove(32);
+            //lista.ForEach(item => Console.WriteLine(item));
+            
+            // Insert: Insertar elemento en posición específica
+            lista.Insert(2, "Joel");
+            
+            // IndexOf: Obtener índice de un elemento
+            Console.WriteLine(lista.IndexOf(32, 0));
+            
+            // foreach: Recorrer la lista
+            foreach (var item in lista)
+            {
+                Console.WriteLine(item);
+            }
+            
+            Console.ReadKey();
+        }
+
+        // ============================================
+        // LECCIÓN 56: CLASE GENÉRICA LIST #4
+        // Métodos avanzados: Clear, Reverse, Exists
+        // ============================================
+        
+        static void Main()
+        {
+            List<object> lista = new List<object>();
+            lista.Add("Alex 1");
+            lista.Add(32);
+            lista.Add("Alex");
+            lista.Add(true);
+            lista.Add("Alex");
+            lista.Add(true);
+            
+            //lista.Remove(32);
+            //lista.ForEach(item => Console.WriteLine(item));
+            
+            lista.Insert(2, "Joel");
+            
+            // Clear: Eliminar todos los elementos
+            //lista.Clear();
+            
+            // Reverse: Invertir el orden de la lista
+            lista.Reverse();
+            
+            // Exists: Verificar si existe un elemento que cumple una condición
+            Console.WriteLine(lista.Exists(e => e.Equals("Joel")));
+            
+            // foreach para mostrar elementos
+            foreach (var item in lista)
+            {
+                Console.WriteLine(item);
+            }
+            
+            Console.ReadKey();
+        }
+    }
+}

@@ -1,0 +1,185 @@
+Clases y Objetos:
+
+using System;
+
+namespace Inventario
+{
+    class Producto
+    {
+        public string Nombre;
+        public int Cantidad;
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Producto p = new Producto();
+            p.Nombre = "Mouse";
+            p.Cantidad = 50;
+
+            Console.WriteLine($"Producto: {p.Nombre}, Cantidad: {p.Cantidad}");
+        }
+    }
+}
+
+
+Encapsulamiento:
+
+using System;
+
+namespace Inventario
+{
+    class Producto
+    {
+        private int cantidad;
+
+        public int Cantidad
+        {
+            get => cantidad;
+            set
+            {
+                if (value >= 0)
+                    cantidad = value;
+            }
+        }
+
+        public string Nombre { get; set; }
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Producto p = new Producto { Nombre = "Teclado", Cantidad = 10 };
+            p.Cantidad -= 3;
+            Console.WriteLine($"{p.Nombre} restante: {p.Cantidad}");
+        }
+    }
+}
+
+
+Enums:
+
+using System;
+
+namespace Inventario
+{
+    enum Categoria { Electronica, Hogar, Oficina }
+
+    class Producto
+    {
+        public string Nombre { get; set; }
+        public Categoria Tipo { get; set; }
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Producto p = new Producto { Nombre = "Laptop", Tipo = Categoria.Electronica };
+            Console.WriteLine($"{p.Nombre} pertenece a {p.Tipo}");
+        }
+    }
+}
+
+
+Herencia:
+
+using System;
+
+namespace Inventario
+{
+    class Producto
+    {
+        public string Nombre { get; set; }
+    }
+
+    class ProductoPerecedero : Producto
+    {
+        public DateTime FechaExpiracion { get; set; }
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            ProductoPerecedero p = new ProductoPerecedero
+            {
+                Nombre = "Leche",
+                FechaExpiracion = DateTime.Now.AddDays(7)
+            };
+            Console.WriteLine($"{p.Nombre} vence el {p.FechaExpiracion.ToShortDateString()}");
+        }
+    }
+}
+
+
+Polimorfismo:
+
+using System;
+
+namespace Inventario
+{
+    abstract class Producto
+    {
+        public abstract void Mostrar();
+    }
+
+    class ProductoElectronico : Producto
+    {
+        public override void Mostrar() => Console.WriteLine("Producto Electrónico");
+    }
+
+    class ProductoHogar : Producto
+    {
+        public override void Mostrar() => Console.WriteLine("Producto de Hogar");
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Producto[] productos = { new ProductoElectronico(), new ProductoHogar() };
+            foreach (var p in productos)
+                p.Mostrar();
+        }
+    }
+}
+
+
+Abstracción e Interfaces:
+
+using System;
+
+namespace Inventario
+{
+    interface IOperacionesInventario
+    {
+        void Agregar(int cantidad);
+        void Quitar(int cantidad);
+    }
+
+    class Producto : IOperacionesInventario
+    {
+        public string Nombre { get; set; }
+        private int cantidad;
+
+        public void Agregar(int c) => cantidad += c;
+        public void Quitar(int c) => cantidad -= c;
+        public void Mostrar() => Console.WriteLine($"{Nombre}: {cantidad} unidades");
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Producto p = new Producto { Nombre = "Sillas" };
+            p.Agregar(30);
+            p.Quitar(5);
+            p.Mostrar();
+        }
+    }
+}
+
+

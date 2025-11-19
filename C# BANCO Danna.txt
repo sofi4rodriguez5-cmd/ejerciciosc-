@@ -1,0 +1,202 @@
+Clases y Objetos:
+using System;
+
+namespace Banco
+{
+    class CuentaBancaria
+    {
+        public string NumeroCuenta;
+        public double Saldo;
+
+        public void Depositar(double monto)
+        {
+            Saldo += monto;
+        }
+
+        public void Retirar(double monto)
+        {
+            Saldo -= monto;
+        }
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            CuentaBancaria cuenta1 = new CuentaBancaria();
+            cuenta1.NumeroCuenta = "12345";
+            cuenta1.Depositar(500);
+            cuenta1.Retirar(200);
+
+            Console.WriteLine($"Cuenta: {cuenta1.NumeroCuenta}, Saldo: {cuenta1.Saldo}");
+        }
+    }
+}
+
+Encapsulamiento:
+using System;
+
+namespace Banco
+{
+    class Cuenta
+    {
+        private double saldo;
+
+        public double Saldo
+        {
+            get { return saldo; }
+            private set { saldo = value; }
+        }
+
+        public void Depositar(double monto)
+        {
+            if (monto > 0)
+                Saldo += monto;
+        }
+
+        public void Retirar(double monto)
+        {
+            if (monto <= Saldo)
+                Saldo -= monto;
+        }
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Cuenta c = new Cuenta();
+            c.Depositar(1000);
+            c.Retirar(200);
+            Console.WriteLine($"Saldo actual: {c.Saldo}");
+        }
+    }
+}
+
+Enums: 
+
+using System;
+
+namespace Banco
+{
+    enum TipoCuenta { Ahorros, Corriente, Nómina }
+
+    class Cuenta
+    {
+        public TipoCuenta Tipo { get; set; }
+        public string Numero { get; set; }
+
+        public void MostrarTipo()
+        {
+            Console.WriteLine($"Cuenta {Numero} es de tipo {Tipo}");
+        }
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Cuenta c = new Cuenta { Numero = "001", Tipo = TipoCuenta.Ahorros };
+            c.MostrarTipo();
+        }
+    }
+}
+
+
+Herencia: 
+using System;
+
+namespace Banco
+{
+    class Cuenta
+    {
+        public double Saldo { get; set; }
+    }
+
+    class CuentaAhorro : Cuenta
+    {
+        public double Interes { get; set; }
+
+        public void AplicarInteres()
+        {
+            Saldo += Saldo * Interes;
+        }
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            CuentaAhorro ahorro = new CuentaAhorro { Saldo = 1000, Interes = 0.05 };
+            ahorro.AplicarInteres();
+            Console.WriteLine($"Saldo con interés: {ahorro.Saldo}");
+        }
+    }
+}
+
+Polimorfismo:
+using System;
+
+namespace Banco
+{
+    abstract class Cuenta
+    {
+        public abstract void MostrarInfo();
+    }
+
+    class CuentaAhorro : Cuenta
+    {
+        public override void MostrarInfo() => Console.WriteLine("Cuenta de ahorro");
+    }
+
+    class CuentaCorriente : Cuenta
+    {
+        public override void MostrarInfo() => Console.WriteLine("Cuenta corriente");
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Cuenta[] cuentas = { new CuentaAhorro(), new CuentaCorriente() };
+            foreach (var c in cuentas)
+                c.MostrarInfo();
+        }
+    }
+}
+
+Abstracción e Interfaces:
+
+using System;
+
+namespace Banco
+{
+    interface IOperaciones
+    {
+        void Depositar(double monto);
+        void Retirar(double monto);
+    }
+
+    class Cuenta : IOperaciones
+    {
+        private double saldo;
+
+        public void Depositar(double monto) => saldo += monto;
+        public void Retirar(double monto) => saldo -= monto;
+
+        public void MostrarSaldo() => Console.WriteLine($"Saldo: {saldo}");
+    }
+
+    class Programa
+    {
+        static void Main()
+        {
+            Cuenta c = new Cuenta();
+            c.Depositar(500);
+            c.Retirar(100);
+            c.MostrarSaldo();
+        }
+    }
+}
+
+

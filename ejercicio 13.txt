@@ -1,0 +1,70 @@
+using System;
+using System.Text;
+
+namespace Curso_de_net_core
+{
+    class Program
+    {
+        // ============================================
+        // LECCIÓN 37: Pasar un arreglo de tipo object como parámetro
+        // ============================================
+        
+        static void Main()
+        {
+            // Ejemplo 1: Array de objetos con diferentes tipos de datos
+            object[] parametros = { "Alex", 25, true };
+            new Program().metodo(parametros);
+            Console.ReadLine();
+        }
+
+        private void metodo(object[] parametros)
+        {
+            // Extrayendo valores del array de objetos y convirtiendo a tipos específicos
+            string nombre = (string)parametros[0];
+            int edad = (int)parametros[1];
+            bool valor = (bool)parametros[2];
+        }
+
+        // ============================================
+        // LECCIÓN 38: Parámetro con palabra clave "in"
+        // ============================================
+        
+        // Ejemplo de método con parámetro "in"
+        static void MainIn()
+        {
+            int edad = 56;
+            int data = 67;
+            new Program().metodo(data);
+            Console.ReadLine();
+        }
+
+        // "in": El parámetro se pasa por referencia pero es de solo lectura
+        // No se puede modificar dentro del método
+        private void metodo(in int valor)
+        {
+            // valor = 50; // Esto generaría un error porque "in" es solo lectura
+            Console.WriteLine(valor);
+        }
+
+        // ============================================
+        // LECCIÓN 39: Parámetro con palabra clave "out"
+        // ============================================
+        
+        // Ejemplo de método con parámetro "out"
+        static void MainOut()
+        {
+            int data;
+            new Program().metodo(out data);
+            Console.WriteLine(data);
+            Console.ReadLine();
+        }
+
+        // "out": El parámetro debe ser inicializado dentro del método
+        // Se usa cuando el método necesita devolver múltiples valores
+        private void metodo(out int valor)
+        {
+            // El parámetro "out" DEBE ser asignado antes de salir del método
+            valor = 50 + 20;
+        }
+    }
+}

@@ -1,0 +1,126 @@
+using System;
+using System.Text;
+
+namespace Curso_de_net_core
+{
+    class Program
+    {
+        // ============================================
+        // LECCIÓN 31: Modificador private y métodos que no retorna elementos (void)
+        // ============================================
+        
+        // Método privado que no retorna valor (void)
+        private void metodoPrivado()
+        {
+            Console.WriteLine("Hola");
+            Console.ReadLine();
+        }
+
+        // ============================================
+        // LECCIÓN 32-33: Variables globales y métodos que retornan string
+        // ============================================
+        
+        // Variables globales privadas de la clase
+        private string cadena;
+        private string verMayusculas = "";
+        private string verMinusculas = "";
+        private int n;
+        private string[] Mayusculas;
+        private string[] Minusculas;
+        private string[] tempMy;
+        private string[] tempMn;
+
+        // Método que retorna un string con las mayúsculas encontradas
+        private string maysculas()
+        {
+            for (int i = 0; i < n; i++)
+            {
+                // IsUpper indica si un carácter Unicode está categorizado como una letra mayúscula
+                if (Char.IsUpper(cadena[i]))
+                {
+                    tempMy[i] = Convert.ToString(cadena[i]);
+                }
+            }
+            
+            for (int i = 0; i < tempMy.Length; i++)
+            {
+                if (tempMy[i] != null)
+                {
+                    Mayusculas[i] = tempMy[i];
+                    verMayusculas = $"{verMayusculas},{Mayusculas[i]}";
+                }
+            }
+            
+            return verMayusculas;
+        }
+
+        // Método público que retorna un string con las minúsculas encontradas
+        public string minusculas()
+        {
+            for (int i = 0; i < n; i++)
+            {
+                // IsLower indica si un carácter Unicode está categorizado como una letra minúscula
+                if (Char.IsLower(cadena[i]))
+                {
+                    tempMn[i] = Convert.ToString(cadena[i]);
+                }
+            }
+            
+            for (int i = 0; i < tempMn.Length; i++)
+            {
+                if (tempMn[i] != null)
+                {
+                    Minusculas[i] = tempMn[i];
+                    verMinusculas = $"{verMinusculas},{Minusculas[i]}";
+                }
+            }
+            
+            return verMinusculas;
+        }
+
+        // ============================================
+        // LECCIÓN 34-36: Constructores y sobrecarga de constructores
+        // ============================================
+        
+        // Constructor sin parámetros (por defecto)
+        public Program()
+        {
+            
+        }
+
+        // Constructor con un parámetro String
+        public Program(string name)
+        {
+            
+        }
+
+        // Constructor con dos parámetros (String e int) - Sobrecarga
+        public Program(string name, int age)
+        {
+            
+        }
+
+        // Constructor con dos parámetros (int y String) - Sobrecarga con orden diferente
+        public Program(int age, string name)
+        {
+            
+        }
+
+        // ============================================
+        // MÉTODO MAIN - PUNTO DE ENTRADA DEL PROGRAMA
+        // ============================================
+        static void Main()
+        {
+            // Ejemplo de uso del método privado
+            var data = new Program();
+            // data.metodoPrivado(); // Llamada comentada
+            
+            // Ejemplo de uso con constructores sobrecargados
+            var data2 = new Program(52, "Alex");
+            new Program("Alex", 56);
+            new Program();
+            
+            Console.ReadLine();
+        }
+    }
+}

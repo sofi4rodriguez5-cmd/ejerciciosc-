@@ -1,0 +1,96 @@
+using System;
+
+namespace Curso_de_net_core
+{
+    class Program
+    {
+        // ============================================
+        // LECCIÓN 40: Funciones básicas
+        // ============================================
+        
+        static void Main()
+        {
+            int data;
+            new Program().metodo(out data);
+            Console.WriteLine(data);
+            Console.ReadLine();
+        }
+
+        private void metodo(out int valor)
+        {
+            // Llamando a una función que retorna un valor
+            valor = funcion();
+        }
+
+        // Función simple que retorna un entero
+        int funcion()
+        {
+            return 50 + 20;
+        }
+
+        // ============================================
+        // LECCIÓN 41: Funciones static
+        // ============================================
+        
+        static void MainStatic()
+        {
+            //int data;
+            string nombre;
+            //new Program().metodo(out data);
+            mensaje();
+            Console.WriteLine(nombre);
+            Console.ReadLine();
+        }
+
+        // Función estática - puede llamarse sin crear instancia de la clase
+        // Sintaxis de expresión lambda para función simple
+        static void mensaje() => nombre = "Alex Joel";
+        
+        // Versión alternativa de función estática con expresión lambda
+        static int funcion() => 50 + 20;
+
+        // ============================================
+        // LECCIÓN 42: Datos duplicados en un array
+        // ============================================
+        
+        static void MainDuplicados()
+        {
+            int[] array = { 1, 2, 2, 3, 6, 4, 4, 4, 9, 5, 6, 5, 9, 2 };
+            int[] list = new int[array.Length];
+            
+            for (int i = 0; i < array.Length; i++)
+            {
+                int count = 0;
+                
+                // Bucle anidado para comparar cada elemento con los demás
+                for (int j = 0; j < array.Length; j++)
+                {
+                    // Si encuentra un elemento igual
+                    if (array[i] == array[j])
+                    {
+                        count++;
+                        // Si el elemento se repite, verificar si es número
+                        if (numero(array[i]))
+                        {
+                            list[i] = array[i];
+                        }
+                    }
+                }
+                
+                // Si el elemento está duplicado (count > 1)
+                if (list[i] != 0)
+                {
+                    Console.WriteLine(list[i] + " se repite: " + count);
+                }
+            }
+        }
+
+        // Función que verifica si un valor es numérico
+        bool numero(int num)
+        {
+            // Lógica para verificar si es número
+            // (En este caso siempre retorna true porque ya es int)
+            return true;
+        }
+    }
+}

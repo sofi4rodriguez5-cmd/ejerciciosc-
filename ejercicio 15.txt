@@ -1,0 +1,100 @@
+using System;
+
+namespace Curso_de_net_core
+{
+    class Program
+    {
+        // ============================================
+        // LECCIÓN 43: Variables estáticas
+        // ============================================
+        
+        static void MainVariablesEstaticas()
+        {
+            var data = new Conversor();
+            Conversor.velocidad = 3.0;
+            var data1 = new Conversor();
+        }
+
+        // ============================================
+        // LECCIÓN 44: Métodos estáticos
+        // ============================================
+        
+        static void MainMetodosEstaticos()
+        {
+            var data = new Conversor();
+            data.Conversor1();
+            //Conversor.velocidad = 3.0;
+            var data1 = new Conversor();
+            data1.Conversor2();
+            //Conversor.Conversor1();
+            //Conversor.Conversor2();
+        }
+
+        // ============================================
+        // LECCIÓN 46: Conversor de velocidades
+        // ============================================
+        
+        static void Main()
+        {
+            int opcion, repetir = 0;
+            var con = new Conversor();
+            do
+            {
+                Console.WriteLine("Escoja una de las opciones");
+                Console.WriteLine("1 - Convertir m/s a km/h");
+                Console.WriteLine("2 - Convertir km/h a m/s");
+                opcion = Convert.ToInt32(Console.ReadLine());
+                
+                switch (opcion)
+                {
+                    case 1:
+                        con.Conversor1();
+                        break;
+                    case 2:
+                        con.Conversor2();
+                        break;
+                    default:
+                        Console.WriteLine("Opción inválida");
+                        break;
+                }
+                
+                Console.WriteLine("¿Desea realizar otra conversión? 1=Sí, 0=No");
+                repetir = Convert.ToInt32(Console.ReadLine());
+                
+            } while (repetir == 1);
+        }
+    }
+
+    // ============================================
+    // LECCIÓN 45: Clase Conversor
+    // ============================================
+    
+    class Conversor
+    {
+        // Variable estática - compartida por todas las instancias
+        public static double velocidad;
+        
+        // Variable de instancia - única para cada objeto
+        private double velocidad;
+
+        // ============================================
+        // Método 1: Convertir m/s a km/h
+        // ============================================
+        public void Conversor1()
+        {
+            Console.WriteLine("Introduzca una velocidad en m/s");
+            velocidad = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine($"{velocidad} m/s = {velocidad * 3600 / 1000} km/h");
+        }
+
+        // ============================================
+        // Método 2: Convertir km/h a m/s
+        // ============================================
+        public void Conversor2()
+        {
+            Console.WriteLine("Introduzca una velocidad en km/h");
+            velocidad = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine($"{velocidad} km/h = {velocidad * 1000 / 3600} m/s");
+        }
+    }
+}

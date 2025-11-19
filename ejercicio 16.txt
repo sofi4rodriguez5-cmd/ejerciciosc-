@@ -1,0 +1,67 @@
+
+using System;
+using System.Text;
+
+namespace Curso_de_net_core
+{
+    class Program
+    {
+        // ============================================
+        // PARÁMETROS OPCIONALES CON VALORES POR DEFECTO
+        // ============================================
+        
+        static void Main()
+        {
+            var data = new Program();
+            // Llamada con todos los parámetros
+            data.metodo("C#");
+        }
+
+        // Método con parámetros opcionales
+        // Los parámetros con valores por defecto deben ir al final
+        private void metodo(string curso, string nombre = "Joel", int cantidad = 69)
+        {
+            Console.WriteLine(nombre);
+        }
+
+        // ============================================
+        // EJEMPLO 2: Parámetros opcionales con null
+        // ============================================
+        
+        static void MainOptional()
+        {
+            var data = new Program();
+            // Se pueden pasar null o valores específicos
+            data.metodo(null, null);
+        }
+
+        // Método con parámetros nullable opcionales
+        private void metodo(string curso, int? cantidad, string nombre = "Joel")
+        {
+            Console.WriteLine($"{curso} {cantidad}");
+        }
+
+        // ============================================
+        // READONLY Y CONST
+        // ============================================
+        
+        // readonly: Solo lectura, se puede inicializar en el constructor
+        readonly int valor;
+        
+        // const: Constante, debe inicializarse en la declaración
+        const int VALOR = 98;
+
+        // Constructor que inicializa readonly
+        public Program()
+        {
+            valor = 10;
+            // VALOR = 50; // ERROR: No se puede modificar una constante
+        }
+
+        static void MainReadonly()
+        {
+            var data = new Program();
+            Console.WriteLine($"{VALOR}");
+        }
+    }
+}

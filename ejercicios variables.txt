@@ -1,0 +1,54 @@
+string libro = "El programador pragmático";
+console.wriline (libro);
+
+string telf. = "406-234 2342";
+string color = "amarillo";
+
+
+int entero 0 100;
+doublé num Decimal = 1.967857;
+
+bool autorizado = true;
+bool seleccionado = false;
+
+
+
+int [] números = {23, 45, 16, 37, 3, 99, 22};}
+console.writeline (numeros[0]); // 23
+
+
+string [] animales = { "perro", "gato", "tigre" } ;
+
+
+dynamic[] datosMixtos = {"texto", "69", "true", new string []
+{ "lista dentro de otra lista" } };
+
+
+
+
+dictionary<int, string> jugadores = new Dictionary<int,string>
+{
+   { 10, "Messi" },
+   { 7, "cristiano Ronaldo"}
+};
+console.Writeline(jugadores[10]); // 'Messi'
+
+
+
+dictionary<int, string> paises = new Dictionary<int,string>
+{
+    {"EC", "Ecuador"},
+    {"MX", "Mexico"},
+    {"AR", "Argentina"},
+};
+
+
+Dictionary<string, list<string>> emails = new
+dictionary<string, list<string>>()
+{
+     {"juan", new list<string> { "juan@gmail.com" } },
+     { "Ricardo, new list<string> { "ricardo@gmail.com", "rick@aol.com } }
+};
+
+
+const doublé pi = 3.14159265359;

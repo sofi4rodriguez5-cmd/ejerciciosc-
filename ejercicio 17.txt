@@ -1,0 +1,123 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Curso_de_net_core
+{
+    // ============================================
+    // LECCIÓN 50-51: PROPIEDADES #1 y #2
+    // ============================================
+    
+    public class Estudiante
+    {
+        // Campo privado
+        private string nombre;
+
+        // Propiedad pública con get y set
+        public string Nombre
+        {
+            get { return nombre; }
+            set { nombre = value; }
+        }
+
+        // Propiedades auto-implementadas (forma corta)
+        public int Edad { get; set; }
+        public double Calificacion { get; set; }
+    }
+
+    // ============================================
+    // LECCIÓN 52: BÚSQUEDA DE DATOS USANDO COLECCIONES DE OBJETOS
+    // ============================================
+    
+    public class School
+    {
+        // Lista privada de estudiantes
+        private List<Estudiante> students;
+
+        // Constructor que inicializa la lista
+        public School()
+        {
+            students = new List<Estudiante>();
+        }
+
+        // Método para agregar estudiante a la lista
+        public void addStudent(Estudiante nuevoEstudiante)
+        {
+            students.Add(nuevoEstudiante);
+        }
+
+        // Método para buscar un estudiante por nombre
+        public bool buscarPorNombre(string name)
+        {
+            bool encontrado = false;
+            int i = 0;
+            
+            // Buscar mientras no se encuentre y haya elementos
+            while (encontrado == false && i < students.Count)
+            {
+                // Comparar nombre del estudiante actual con el buscado
+                if (students[i].Nombre.Equals(name))
+                {
+                    encontrado = true;
+                }
+                else
+                {
+                    i++;
+                }
+            }
+            
+            return encontrado;
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            // Crear estudiantes usando inicializadores de objetos
+            var s1 = new Estudiante()
+            {
+                Nombre = "Joel",
+                Edad = 38,
+                Calificacion = 80.6
+            };
+
+            var s3 = new Estudiante()
+            {
+                Nombre = "PONN",
+                Edad = 23,
+                Calificacion = 60.6
+            };
+
+            // Crear instancia de School
+            var school = new School();
+            
+            // Agregar estudiantes a la escuela
+            school.addStudent(s1);
+            school.addStudent(s3);
+
+            // Búsqueda interactiva de estudiantes
+            bool valor = false;
+            do
+            {
+                Console.WriteLine("Ingrese el nombre");
+                string nombre = Console.ReadLine();
+                
+                // Buscar el estudiante
+                valor = school.buscarPorNombre(nombre);
+                
+                if (valor)
+                {
+                    Console.WriteLine($"Estudiante {nombre} encontrado");
+                }
+                else
+                {
+                    Console.WriteLine($"Estudiante {nombre} no encontrado");
+                }
+                
+            } while (valor);
+            
+            Console.ReadKey();
+        }
+    }
+}

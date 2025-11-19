@@ -1,0 +1,171 @@
+using System;
+
+namespace CalculadoraPOO
+{
+    // Clase base abstracta para operaciones
+    public abstract class Operacion
+    {
+        public double Numero1 { get; set; }
+        public double Numero2 { get; set; }
+
+        public Operacion(double num1, double num2)
+        {
+            Numero1 = num1;
+            Numero2 = num2;
+        }
+
+        public abstract double Calcular();
+    }
+
+    // Clase para la suma
+    public class Suma : Operacion
+    {
+        public Suma(double num1, double num2) : base(num1, num2) { }
+
+        public override double Calcular()
+        {
+            return Numero1 + Numero2;
+        }
+    }
+
+    // Clase para la resta
+    public class Resta : Operacion
+    {
+        public Resta(double num1, double num2) : base(num1, num2) { }
+
+        public override double Calcular()
+        {
+            return Numero1 - Numero2;
+        }
+    }
+
+    // Clase para la multiplicación
+    public class Multiplicacion : Operacion
+    {
+        public Multiplicacion(double num1, double num2) : base(num1, num2) { }
+
+        public override double Calcular()
+        {
+            return Numero1 * Numero2;
+        }
+    }
+
+    // Clase para la división
+    public class Division : Operacion
+    {
+        public Division(double num1, double num2) : base(num1, num2) { }
+
+        public override double Calcular()
+        {
+            if (Numero2 == 0)
+            {
+                throw new DivideByZeroException("No se puede dividir entre cero");
+            }
+            return Numero1 / Numero2;
+        }
+    }
+
+    // Clase principal Calculadora
+    public class Calculadora
+    {
+        public double Sumar(double num1, double num2)
+        {
+            Suma suma = new Suma(num1, num2);
+            return suma.Calcular();
+        }
+
+        public double Restar(double num1, double num2)
+        {
+            Resta resta = new Resta(num1, num2);
+            return resta.Calcular();
+        }
+
+        public double Multiplicar(double num1, double num2)
+        {
+            Multiplicacion multiplicacion = new Multiplicacion(num1, num2);
+            return multiplicacion.Calcular();
+        }
+
+        public double Dividir(double num1, double num2)
+        {
+            Division division = new Division(num1, num2);
+            return division.Calcular();
+        }
+    }
+
+    // Programa principal
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Calculadora calc = new Calculadora();
+            bool continuar = true;
+
+            Console.WriteLine("=== CALCULADORA POO ===\n");
+
+            while (continuar)
+            {
+                try
+                {
+                    Console.Write("Ingrese el primer número: ");
+                    double num1 = Convert.ToDouble(Console.ReadLine());
+
+                    Console.Write("Ingrese el segundo número: ");
+                    double num2 = Convert.ToDouble(Console.ReadLine());
+
+                    Console.WriteLine("\nSeleccione la operación:");
+                    Console.WriteLine("1. Suma");
+                    Console.WriteLine("2. Resta");
+                    Console.WriteLine("3. Multiplicación");
+                    Console.WriteLine("4. División");
+                    Console.Write("Opción: ");
+                    
+                    int opcion = Convert.ToInt32(Console.ReadLine());
+                    double resultado = 0;
+
+                    switch (opcion)
+                    {
+                        case 1:
+                            resultado = calc.Sumar(num1, num2);
+                            Console.WriteLine($"\nResultado: {num1} + {num2} = {resultado}");
+                            break;
+                        case 2:
+                            resultado = calc.Restar(num1, num2);
+                            Console.WriteLine($"\nResultado: {num1} - {num2} = {resultado}");
+                            break;
+                        case 3:
+                            resultado = calc.Multiplicar(num1, num2);
+                            Console.WriteLine($"\nResultado: {num1} × {num2} = {resultado}");
+                            break;
+                        case 4:
+                            resultado = calc.Dividir(num1, num2);
+                            Console.WriteLine($"\nResultado: {num1} ÷ {num2} = {resultado}");
+                            break;
+                        default:
+                            Console.WriteLine("\nOpción no válida");
+                            break;
+                    }
+                }
+                catch (DivideByZeroException ex)
+                {
+                    Console.WriteLine($"\nError: {ex.Message}");
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("\nError: Debe ingresar un número válido");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"\nError: {ex.Message}");
+                }
+
+                Console.Write("\n¿Desea realizar otra operación? (s/n): ");
+                string respuesta = Console.ReadLine().ToLower();
+                continuar = (respuesta == "s" || respuesta == "si");
+                Console.WriteLine();
+            }
+
+            Console.WriteLine("¡Gracias por usar la calculadora!");
+        }
+    }
+}
